@@ -1,0 +1,17 @@
+{
+  "database": "hn_explorer",
+  "start": "2026-11-05",
+  "end_exclusive": "2026-12-05",
+  "raw_stories": 31220,
+  "raw_comments": 315086,
+  "excluded_comments": 2,
+  "unresolved_parents": 1104,
+  "rows": {
+    "STORIES": 32250,
+    "COMMENTS": 320609,
+    "TERMS": 212341,
+    "STORY_TERMS": 254451,
+    "COMMENT_TERMS": 12170623
+  },
+  "snapshot": "hn_explorer_20261205_9d00a4f8"
+}

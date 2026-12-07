@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo · Hacker News Discussion Explorer</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/demo.css"><script defer src="/demo.js"></script></head>
+<body><div class="deck-viewport"><main class="deck-stage" id="stage">
+<header><a href="/#home"><b class="mark">Y</b> <strong>Hacker News</strong> <span>Discussion Explorer</span></a><a href="/#home">Back to Explore ↗</a></header>
+<section id="A" class="slide"><div class="kicker">A / Data acquisition</div><h1>From comment to searchable record.</h1>
+<div class="intro"><p><strong>Claude OAuth Failures</strong> · Comment #50481028</p><button class="action" id="pipeline">Run pipeline →</button></div>
+<div class="flow" id="flow">
+<article><div class="step">01 / SOURCE</div><h2>Daily archive</h2><div class="payload">HN comment #50481028</div><aside>↓ <strong>One UTC day</strong><p>Nov 13, 2026 · stories + comments</p></aside></article>
+<article><div class="step">02 / TRANSFORM</div><h2>Clean the text</h2><div class="payload">Body and timestamp</div><aside>↓ <strong>build.py</strong><p>HTML → plain text<br>Unix time → UTC</p></aside></article>
+<article><div class="step">03 / INDEX</div><h2>Extract terms</h2><div class="payload">Words and phrases</div><aside>↓ <strong>Indexing rules</strong><p><code>preset_phrases.txt</code> · phrases<br><code>stopwords.txt</code>, <code>hidden_terms.txt</code> · rankings</p></aside></article>
+<article><div class="step">04 / LOAD</div><h2>Read it back</h2><div class="payload">MySQL verification</div><aside>↓ <strong>Session-local write</strong><p>INSERT → SELECT</p></aside></article>
+</div><p class="status" id="pipeline-status" role="status"></p></section>
+<section id="B" class="slide"><div class="kicker">B / Database</div><h1>Five tables, one discussion.</h1><div class="intro"><p>Schema · <strong>hn_explorer</strong></p></div>
+<div class="b-layout"><div><div class="map" id="map"></div><p class="mapnote" id="table-purpose" aria-live="polite"></p><div id="columns" aria-label="Inspect columns"></div><p id="column-help" class="hint" aria-live="polite"></p></div><div class="inspector"><div class="step">Selected record</div><h2 id="sample-name">COMMENTS</h2><div id="record"></div><p id="field-note" class="field-note" aria-live="polite"></p></div></div></section>
+<section id="C" class="slide"><div class="kicker">C / Query workload</div><h1>Who’s talking about it?</h1>
+<form id="term-form" class="intro"><div class="searchbox"><label for="term">Search mentions</label><input id="term" type="search" value="Claude Code" maxlength="160" required><button class="action">Search →</button></div><span>Nov 12–18, 2026 · UTC</span></form>
+<div class="c-layout"><div id="stats" aria-live="polite"></div><div><a class="screenshot" href="/#home" target="_blank" rel="noopener"><img src="/explore-home.jpg" alt="Discussion Explorer homepage"><span>Open live Explorer ↗</span></a><a id="topic-link" class="inline" target="_blank" rel="noopener"></a></div></div></section>
+<section id="D" class="slide"><div class="kicker">D / Physical design</div><h1>Which index helps this search?</h1>
+<div class="intro"><label>Compare <select id="case-select"></select></label><button class="action" id="run-all">Run all →</button></div>
+<div id="experiments"></div><div id="bench-status" role="alert"></div></section>
+<section id="E" class="slide"><div class="kicker">E / Query processing</div><h1>How does SQL count a mention?</h1>
+<div class="intro"><strong id="trend-term">Claude Code</strong><label>UTC day <select id="day"></select></label></div>
+<div class="e-layout"><div class="output-pane"><h2 id="result-heading">Query result</h2><div id="bars" aria-live="polite"></div></div><div class="query"><div class="tabrow"><button data-part="lookup">Term ID</button><button data-part="titles">Titles</button><button data-part="comments">Comments</button><button data-part="group">Group by day</button><button id="step-run" class="action" disabled>Run →</button></div><button id="cte" hidden>WITH m AS (Titles UNION ALL Comments) ▸</button><pre id="code"></pre><button id="full-sql">Full SQL ↗</button> <button id="explain">Execution plan ↗</button></div></div><div id="day-note" role="alert"></div></section>
+<nav id="progress" aria-label="Demo navigation"><button id="prev" aria-label="Previous slide">←</button><div id="pages"></div><button id="next">Next →</button></nav>
+</main></div><dialog id="detail" aria-labelledby="detail-title"><form method="dialog"><button aria-label="Close plan">Close ×</button></form><h2 id="detail-title"></h2><div id="plan-summary" hidden></div><details id="plan-source" hidden><summary>Full MySQL plan</summary><pre id="raw-plan"></pre></details><pre id="detail-body"></pre></dialog></body></html>
